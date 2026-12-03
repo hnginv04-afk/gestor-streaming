@@ -135,3 +135,11 @@ class ConfigYSeedTestCase(TestCase):
         self.assertIn(".hero-title", styles_css)
         self.assertIn("2rem", styles_css)
         self.assertIn("hero-title", index_html)
+
+    def test_frontend_accesibilidad_y_guia_consulta(self):
+        frontend_dir = Path(settings.BASE_DIR).parent / "frontend"
+        index_html = (frontend_dir / "index.html").read_text(encoding="utf-8")
+
+        self.assertIn('aria-label="Número de WhatsApp registrado"', index_html)
+        self.assertIn('role="search"', index_html)
+        self.assertIn("+584121112233", index_html)
